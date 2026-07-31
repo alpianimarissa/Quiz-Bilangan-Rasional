@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interaktif Bilangan Rasional - 40 Soal Lengkap</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fredoka', 'Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        funYellow: '#FACC15',
+                        funOrange: '#FB923C',
+                        funPink: '#F472B6',
+                        funBlue: '#38BDF8',
+                        funGreen: '#4ADE80',
+                        funPurple: '#A855F7',
+                        funTeal: '#2DD4BF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Fredoka', 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #E0F2FE 0%, #FEF3C7 50%, #F3E8FF 100%);
+            min-height: 100vh;
+        }
+        .comic-card {
+            box-shadow: 0 8px 0px 0px rgba(15, 23, 42, 0.15);
+        }
+        .comic-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0px 0px #1e293b;
+        }
+        .comic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0px 0px #1e293b;
+        }
+        .comic-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0px 0px #1e293b;
+        }
+        .bounce-gentle {
+            animation: bounceGentle 2s infinite;
+        }
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Standard CSS Vertical Fraction Display (Math/LaTeX Style) */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0 3px;
+            font-weight: 700;
+            line-height: 1;
+            margin: 0 2px;
+        }
+        .frac .top {
+            border-bottom: 2px solid currentColor;
+            padding: 0 3px 2px 3px;
+            display: block;
+        }
+        .frac .bottom {
+            padding: 2px 3px 0 3px;
+            display: block;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+    <script>
+        // Web Audio API Sound Effects
+        const SoundFX = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            toggleSound() {
+                this.enabled = !this.enabled;
+                const btn = document.getElementById('sound-btn');
+                if (btn) {
+                    btn.innerHTML = this.enabled 
+                        ? '<i class="fa-solid fa-volume-high"></i>' 
+                        : '<i class="fa-solid fa-volume-xmark text-rose-400"></i>';
+                }
+            },
+            playClick() {
+                if (!this.enabled) return;
+                this.init();
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.05);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.06);
+            },
+            playSuccess() {
+                if (!this.enabled) return;
+                this.init();
+                let now = this.ctx.currentTime;
+                let notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    let osc = this.ctx.createOscillator();
+                    let gain = this.ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.1, now + idx * 0.08);
+                    gain.gain.linearRampToValueAtTime(0.01, now + idx * 0.08 + 0.15);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.16);
+                });
+            },
+            playWrong() {
+                if (!this.enabled) return;
+                this.init();
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(260, this.ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(130, this.ctx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.2);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.21);
+            },
+            playFanfare() {
+                if (!this.enabled) return;
+                this.init();
+                let now = this.ctx.currentTime;
+                let melody = [523.25, 659.25, 783.99, 1046.50, 880, 1046.50];
+                let times = [0, 0.12, 0.24, 0.36, 0.52, 0.68];
+                melody.forEach((freq, idx) => {
+                    let osc = this.ctx.createOscillator();
+                    let gain = this.ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.frequency.setValueAtTime(freq, now + times[idx]);
+                    gain.gain.setValueAtTime(0.12, now + times[idx]);
+                    gain.gain.linearRampToValueAtTime(0.01, now + times[idx] + 0.2);
+                    osc.start(now + times[idx]);
+                    osc.stop(now + times[idx] + 0.22);
+                });
+            }
+        };
+
+        // Helper function for stacked fraction HTML
+        function f(num, den) {
+            return `<span class="frac"><span class="top">${num}</span><span class="bottom">${den}</span></span>`;
+        }
+    </script>
+
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-4 border-slate-900 px-4 py-3 shadow-md">
+        <div class="max-w-5xl mx-auto flex justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl bounce-gentle">📐</span>
+                <div>
+                    <h1 class="text-base sm:text-xl font-black text-slate-900 leading-tight">QUIZ BILANGAN RASIONAL</h1>
+                    <p class="text-xs font-bold text-teal-600">40 Soal Interaktif Matematika</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- Mode Badge -->
+                <div id="mode-badge" class="hidden sm:flex items-center gap-1.5 bg-amber-100 border-2 border-slate-900 px-3 py-1 rounded-xl text-xs font-black text-amber-900">
+                    <i class="fa-solid fa-gamepad text-amber-600"></i> Mode Latihan
+                </div>
+                
+                <!-- Sound Toggle -->
+                <button id="sound-btn" onclick="SoundFX.toggleSound()" class="w-10 h-10 bg-amber-100 hover:bg-amber-200 border-2 border-slate-900 rounded-2xl flex items-center justify-center text-slate-800 font-bold transition-all" title="Toggle Suara">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <!-- Map Drawer Toggle -->
+                <button onclick="toggleMapDrawer()" class="comic-btn px-3 py-2 bg-teal-400 hover:bg-teal-300 text-slate-900 border-2 border-slate-900 rounded-2xl text-xs font-black flex items-center gap-1.5">
+                    <i class="fa-solid fa-border-all"></i> Peta Soal (<span id="answered-count-badge">0</span>/40)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+        <section class="bg-white rounded-3xl border-4 border-slate-900 p-5 sm:p-6 comic-card relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 bg-teal-500 border-2 border-slate-900 rounded-xl text-xs font-black uppercase text-white">4 Kategori Utama</span>
+                        <span id="timer-display" class="hidden px-3 py-1 bg-rose-500 border-2 border-slate-900 rounded-xl text-xs font-black text-white">⏱️ <span id="timer-clock">00:00</span></span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900">Uji Penguasaan Bilangan Rasional</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+                        Latih keahlianmu dalam membandingkan, mengurutkan, serta operasi hitung dasar dan campuran!
+                    </p>
+                </div>
+
+                <!-- Mode Selector Controls -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-2 border-2 border-slate-900 rounded-2xl">
+                    <button id="btn-mode-practice" onclick="switchMode('practice')" class="comic-btn px-3 py-1.5 bg-amber-400 text-slate-900 border-2 border-slate-900 rounded-xl text-xs font-black">
+                        💡 Mode Latihan (Langsung Cek)
+                    </button>
+                    <button id="btn-mode-exam" onclick="switchMode('exam')" class="comic-btn px-3 py-1.5 bg-slate-200 text-slate-700 border-2 border-slate-900 rounded-xl text-xs font-black">
+                        ⏱️ Mode Simulasi Ujian
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+                <div class="bg-teal-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
+                    <span class="text-2xl">⭐</span>
+                    <div>
+                        <div class="text-[10px] font-black uppercase text-teal-800">Total Skor</div>
+                        <div class="text-lg font-black text-slate-900"><span id="score-display">0</span> / 1000</div>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
+                    <span class="text-2xl">🎯</span>
+                    <div>
+                        <div class="text-[10px] font-black uppercase text-indigo-800">Akurasi</div>
+                        <div class="text-lg font-black text-slate-900"><span id="accuracy-display">0</span>%</div>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
+                    <span class="text-2xl">✅</span>
+                    <div>
+                        <div class="text-[10px] font-black uppercase text-emerald-800">Jawaban Benar</div>
+                        <div class="text-lg font-black text-slate-900"><span id="correct-count">0</span> Soal</div>
+                    </div>
+                </div>
+                <div class="bg-rose-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
+                    <span class="text-2xl">❌</span>
+                    <div>
+                        <div class="text-[10px] font-black uppercase text-rose-800">Jawaban Salah</div>
+                        <div class="text-lg font-black text-slate-900"><span id="wrong-count">0</span> Soal</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+            <button onclick="filterCategory('all')" id="cat-tab-all" class="comic-btn px-4 py-2 bg-teal-500 text-white border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
+                📌 Semua Soal (1-40)
+            </button>
+            <button onclick="filterCategory(1)" id="cat-tab-1" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
+                ⚖️ 1. Perbandingan (1-10)
+            </button>
+            <button onclick="filterCategory(2)" id="cat-tab-2" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
+                📊 2. Mengurutkan (11-20)
+            </button>
+            <button onclick="filterCategory(3)" id="cat-tab-3" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
+                🧮 3. Operasi Dasar (21-30)
+            </button>
+            <button onclick="filterCategory(4)" id="cat-tab-4" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
+                🧠 4. Operasi Campuran (31-40)
+            </button>
+        </div>
+
+        <section id="questions-list" class="space-y-6">
+            <!-- Questions rendered by JavaScript -->
+        </section>
+
+        <div id="exam-submit-bar" class="hidden sticky bottom-4 z-40 bg-white/95 backdrop-blur-md border-4 border-slate-900 p-4 rounded-3xl comic-card flex justify-between items-center flex-wrap gap-3">
+            <div>
+                <h4 class="font-black text-slate-900 text-sm">Sudah selesai menjawab seluruh soal?</h4>
+                <p class="text-xs text-slate-600 font-semibold">Tekan tombol di samping untuk menghitung nilai dan melihat pembahasan lengkap.</p>
+            </div>
+            <button onclick="submitExam()" class="comic-btn px-6 py-3 bg-emerald-400 hover:bg-emerald-300 text-slate-900 border-2 border-slate-900 rounded-2xl font-black text-sm flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Selesaikan Ujian & Lihat Hasil
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Map Drawer Modal -->
+    <div id="map-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-2xl w-full p-6 comic-card space-y-5 max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center border-b-2 border-slate-200 pb-3">
+                <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-table-cells text-teal-600"></i> Peta Navigasi 40 Soal
+                </h3>
+                <button onclick="toggleMapDrawer()" class="w-8 h-8 bg-slate-100 border-2 border-slate-900 rounded-xl flex items-center justify-center font-black hover:bg-rose-200">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap gap-3 text-xs font-bold text-slate-700 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200">
+                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-white inline-block"></span> Belum Dijawab</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-emerald-400 inline-block"></span> Benar</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-rose-400 inline-block"></span> Salah</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-amber-300 inline-block"></span> Terjawab (Exam)</span>
+            </div>
+
+            <!-- Grid Buttons -->
+            <div id="map-grid-container" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto p-1">
+                <!-- JS Inject 1-40 Buttons -->
+            </div>
+
+            <div class="pt-2 text-right">
+                <button onclick="toggleMapDrawer()" class="comic-btn px-4 py-2 bg-slate-800 text-white border-2 border-slate-900 rounded-xl font-black text-xs">
+                    Tutup Peta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-lg w-full p-6 comic-card space-y-6 text-center max-h-[90vh] overflow-y-auto">
+            <div class="text-5xl bounce-gentle" id="result-emoji">🏆</div>
+            <div>
+                <span id="result-grade-badge" class="px-3 py-1 bg-amber-300 border-2 border-slate-900 rounded-xl text-xs font-black uppercase text-slate-900">MASTER BILANGAN RASIONAL</span>
+                <h3 class="text-2xl font-black text-slate-900 mt-2">Hasil Akhir Kuis</h3>
+                <p class="text-xs text-slate-600 font-semibold" id="result-subtitle">Selamat! Kamu telah menyelesaikan seluruh soal.</p>
+            </div>
+
+            <div class="bg-slate-50 border-3 border-slate-900 p-4 rounded-2xl space-y-3">
+                <div class="text-4xl font-black text-teal-600" id="final-score-text">0 / 1000</div>
+                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Akurasi Jawaban: <span id="final-accuracy-text" class="text-slate-800 font-black">0%</span></div>
+                
+                <div class="grid grid-cols-2 gap-2 text-xs font-black pt-2">
+                    <div class="bg-emerald-100 border border-slate-900 p-2 rounded-xl text-emerald-900">
+                        ✅ Benar: <span id="final-correct-text">0</span> Soal
+                    </div>
+                    <div class="bg-rose-100 border border-slate-900 p-2 rounded-xl text-rose-900">
+                        ❌ Salah: <span id="final-wrong-text">0</span> Soal
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breakdown per category -->
+            <div class="text-left space-y-2">
+                <h4 class="text-xs font-black text-slate-800 uppercase">Rincian Per Kategori:</h4>
+                <div class="space-y-1.5 text-xs font-bold text-slate-700" id="category-breakdown-list">
+                    <!-- JS Inject -->
+                </div>
+            </div>
+
+            <div class="flex gap-2 justify-center pt-2">
+                <button onclick="restartQuiz()" class="comic-btn px-5 py-2.5 bg-teal-400 hover:bg-teal-300 border-2 border-slate-900 rounded-2xl font-black text-xs sm:text-sm text-slate-900 flex-1">
+                    🔄 Ulangi Kuis
+                </button>
+                <button onclick="closeResultModal()" class="comic-btn px-5 py-2.5 bg-amber-400 hover:bg-amber-300 border-2 border-slate-900 rounded-2xl font-black text-xs sm:text-sm text-slate-900 flex-1">
+                    📖 Review Pembahasan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // ==========================================
+            // KATEGORI 1: MEMBANDINGKAN BILANGAN RASIONAL (Soal 1-10)
+            // ==========================================
+            {
+                id: 1,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Tanda perbandingan yang tepat untuk mengisi titik-titik berikut adalah:<br><div class="my-2 text-center text-xl font-bold">${f(3,5)} <span class="mx-2 font-black text-teal-700">...</span> ${f(4,7)}</div>`,
+                opts: [">", "<", "="],
+                correct: ">",
+                exp: `<b>Penyelesaian:</b><br>1. Ubah kedua pecahan ke desimal:<br>• ${f(3,5)} = 3 ÷ 5 = <b>0,600</b><br>• ${f(4,7)} ≈ 4 ÷ 7 = <b>0,571</b><br>2. Bandingkan nilainya: Karena 0,600 > 0,571, maka <b>${f(3,5)} > ${f(4,7)}</b>.`
+            },
+            {
+                id: 2,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Manakah tanda yang benar untuk membandingkan dua pecahan negatif berikut?<br><div class="my-2 text-center text-xl font-bold">-${f(2,3)} <span class="mx-2 font-black text-teal-700">...</span> -${f(3,4)}</div>`,
+                opts: [">", "<", "="],
+                correct: ">",
+                exp: `<b>Penyelesaian:</b><br>1. Ubah ke desimal:<br>• -${f(2,3)} ≈ <b>-0,667</b><br>• -${f(3,4)} = <b>-0,750</b><br>2. Pada bilangan negatif, bilangan yang lebih mendekati nol bernilai LEBIH BESAR. Karena -0,667 berada di sebelah kanan -0,750 pada garis bilangan, maka <b>-${f(2,3)} > -${f(3,4)}</b>.`
+            },
+            {
+                id: 3,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Bandingkan nilai desimal dan persentase berikut:<br><div class="my-2 text-center text-xl font-bold">0,85 <span class="mx-2 font-black text-teal-700">...</span> 82%</div>`,
+                opts: [">", "<", "="],
+                correct: ">",
+                exp: `<b>Penyelesaian:</b><br>Ubah 82% ke bentuk desimal:<br>• 82% = ${f(82,100)} = <b>0,82</b><br>Karena 0,85 > 0,82, maka <b>0,85 > 82%</b>.`
+            },
+            {
+                id: 4,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Hubungan yang tepat antara pecahan <b>${f(5,8)}</b> dan desimal <b>0,625</b> adalah...`,
+                opts: [`${f(5,8)} > 0,625`, `${f(5,8)} < 0,625`, `${f(5,8)} = 0,625`],
+                correct: `${f(5,8)} = 0,625`,
+                exp: `<b>Penyelesaian:</b><br>Ubah ${f(5,8)} ke desimal: 5 ÷ 8 = <b>0,625</b>.<br>Karena nilainya persis sama, maka <b>${f(5,8)} = 0,625</b>.`
+            },
+            {
+                id: 5,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Pilihlah tanda yang tepat untuk hubungan desimal negatif berikut:<br><div class="my-2 text-center text-xl font-bold">-1,25 <span class="mx-2 font-black text-teal-700">...</span> -1,2</div>`,
+                opts: [">", "<", "="],
+                correct: "<",
+                exp: `<b>Penyelesaian:</b><br>Samakan jumlah digit desimal: -1,25 dan -1,20.<br>Pada garis bilangan, -1,25 terletak lebih ke kiri dibandingkan -1,20. Maka <b>-1,25 < -1,2</b>.`
+            },
+            {
+                id: 6,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: "Di antara pernyataan perbandingan berikut, manakah yang <b>BENAR</b>?",
+                opts: [`-${f(1,2)} < -0,2`, `${f(2,5)} > 0,45`, `0,75 = ${f(3,5)}`],
+                correct: `-${f(1,2)} < -0,2`,
+                exp: `<b>Penyelesaian:</b><br>• -${f(1,2)} = -0,5. Karena -0,5 < -0,2 maka pernyataan <b>-${f(1,2)} < -0,2</b> adalah <b>BENAR</b>.<br>• ${f(2,5)} = 0,40 < 0,45 (salah).<br>• ${f(3,5)} = 0,60 ≠ 0,75 (salah).`
+            },
+            {
+                id: 7,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: "Pasangan bilangan rasional berikut yang bernilai <b>SENILAI (sama besar)</b> adalah...",
+                opts: [`${f(2,5)} dan 40%`, `${f(3,4)} dan 0,70`, `1${f(1,2)} dan 1,25`],
+                correct: `${f(2,5)} dan 40%`,
+                exp: `<b>Penyelesaian:</b><br>${f(2,5)} = 2 ÷ 5 = 0,40 = ${f(40,100)} = <b>40%</b>. Jadi ${f(2,5)} dan 40% bernilai senilai.`
+            },
+            {
+                id: 8,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Jika <i>a</i> = -${f(3,8)} dan <i>b</i> = -0,35, maka hubungan nilai <i>a</i> dan <i>b</i> yang benar adalah...`,
+                opts: ["a > b", "a < b", "a = b"],
+                correct: "a < b",
+                exp: `<b>Penyelesaian:</b><br>• <i>a</i> = -${f(3,8)} = -0,375<br>• <i>b</i> = -0,35 = -0,350<br>Karena -0,375 lebih kecil dari -0,350 (lebih jauh di kiri nol), maka <b>a < b</b>.`
+            },
+            {
+                id: 9,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Di antara bilangan <b>0,65</b>; <b>${f(2,3)}</b>; <b>68%</b>; dan <b>${f(3,5)}</b>, manakah yang nilainya <b>PALING BESAR</b>?`,
+                opts: ["0,65", `${f(2,3)}`, "68%"],
+                correct: "68%",
+                exp: `<b>Penyelesaian:</b><br>Ubah semua ke bentuk desimal:<br>• 0,65 = 0,650<br>• ${f(2,3)} ≈ 0,667<br>• 68% = 0,680<br>• ${f(3,5)} = 0,600<br>Nilai terbesar adalah 0,680 yaitu <b>68%</b>.`
+            },
+            {
+                id: 10,
+                cat: 1,
+                catName: "Membandingkan Bilangan Rasional",
+                q: `Di antara bilangan negatif berikut: <b>-${f(4,5)}</b>, <b>-0,85</b>, <b>-75%</b>, dan <b>-${f(7,10)}</b>, manakah yang bernilai <b>PALING KECIL</b>?`,
+                opts: [`-${f(4,5)}`, "-0,85", "-75%"],
+                correct: "-0,85",
+                exp: `<b>Penyelesaian:</b><br>Ubah ke desimal:<br>• -${f(4,5)} = -0,80<br>• -0,85<br>• -75% = -0,75<br>• -${f(7,10)} = -0,70<br>Bilangan negatif dengan angka mutlak paling besar bernilai paling kecil, yaitu <b>-0,85</b>.`
+            },
+
+            // ==========================================
+            // KATEGORI 2: MENGURUTKAN BILANGAN RASIONAL (Soal 11-20)
+            // ==========================================
+            {
+                id: 11,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Urutan pecahan <b>${f(1,2)}</b>, <b>${f(3,4)}</b>, dan <b>${f(2,5)}</b> dari yang <b>TERKECIL ke TERBESAR</b> adalah...`,
+                opts: [`${f(2,5)}, ${f(1,2)}, ${f(3,4)}`, `${f(1,2)}, ${f(2,5)}, ${f(3,4)}`, `${f(3,4)}, ${f(1,2)}, ${f(2,5)}`],
+                correct: `${f(2,5)}, ${f(1,2)}, ${f(3,4)}`,
+                exp: `<b>Penyelesaian:</b><br>Konversi ke desimal:<br>• ${f(1,2)} = 0,50<br>• ${f(3,4)} = 0,75<br>• ${f(2,5)} = 0,40<br>Urutan dari terkecil: 0,40 ; 0,50 ; 0,75 yaitu <b>${f(2,5)}, ${f(1,2)}, ${f(3,4)}</b>.`
+            },
+            {
+                id: 12,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Urutkan bilangan <b>0,7</b>; <b>65%</b>; <b>${f(3,5)}</b>; dan <b>${f(2,3)}</b> dari yang <b>TERBESAR ke TERKECIL</b>!`,
+                opts: [`0,7 ; ${f(2,3)} ; 65% ; ${f(3,5)}`, `0,7 ; 65% ; ${f(2,3)} ; ${f(3,5)}`, `${f(2,3)} ; 0,7 ; 65% ; ${f(3,5)}`],
+                correct: `0,7 ; ${f(2,3)} ; 65% ; ${f(3,5)}`,
+                exp: `<b>Penyelesaian:</b><br>Ubah ke desimal:<br>• 0,7 = 0,700<br>• 65% = 0,650<br>• ${f(3,5)} = 0,600<br>• ${f(2,3)} ≈ 0,667<br>Urutan dari terbesar: 0,700 (0,7) ➔ 0,667 (${f(2,3)}) ➔ 0,650 (65%) ➔ 0,600 (${f(3,5)}).`
+            },
+            {
+                id: 13,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Urutan bilangan negatif <b>-0,6</b>; <b>-${f(3,4)}</b>; <b>-0,1</b>; dan <b>-${f(2,5)}</b> dari yang <b>TERKECIL ke TERBESAR</b> adalah...`,
+                opts: [`-${f(3,4)} ; -0,6 ; -${f(2,5)} ; -0,1`, `-0,1 ; -${f(2,5)} ; -0,6 ; -${f(3,4)}`, `-${f(3,4)} ; -${f(2,5)} ; -0,6 ; -0,1`],
+                correct: `-${f(3,4)} ; -0,6 ; -${f(2,5)} ; -0,1`,
+                exp: `<b>Penyelesaian:</b><br>Ubah ke desimal:<br>• -0,6 = -0,60<br>• -${f(3,4)} = -0,75<br>• -0,1 = -0,10<br>• -${f(2,5)} = -0,40<br>Urutan dari terkecil (paling kiri di garis bilangan): -0,75 (-${f(3,4)}) ➔ -0,60 (-0,6) ➔ -0,40 (-${f(2,5)}) ➔ -0,10 (-0,1).`
+            },
+            {
+                id: 14,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Urutkan bilangan <b>1${f(1,4)}</b>; <b>1,3</b>; <b>120%</b>; dan <b>${f(7,5)}</b> dari yang <b>TERBESAR ke TERKECIL</b>!`,
+                opts: [`${f(7,5)} ; 1,3 ; 1${f(1,4)} ; 120%`, `1,3 ; ${f(7,5)} ; 1${f(1,4)} ; 120%`, `${f(7,5)} ; 1${f(1,4)} ; 1,3 ; 120%`],
+                correct: `${f(7,5)} ; 1,3 ; 1${f(1,4)} ; 120%`,
+                exp: `<b>Penyelesaian:</b><br>Ubah ke desimal:<br>• 1${f(1,4)} = 1,25<br>• 1,3 = 1,30<br>• 120% = 1,20<br>• ${f(7,5)} = 1,40<br>Urutan terbesar ke terkecil: 1,40 (${f(7,5)}) ➔ 1,30 (1,3) ➔ 1,25 (1${f(1,4)}) ➔ 1,20 (120%).`
+            },
+            {
+                id: 15,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Empat siswa memiliki panjang pita: Ani (${f(3,4)} m), Budi (0,82 m), Cici (70% m), dan Dedi (${f(4,5)} m). Siapakah yang memiliki pita <b>PALING PANJANG</b>?`,
+                opts: ["Ani", "Budi", "Dedi"],
+                correct: "Budi",
+                exp: `<b>Penyelesaian:</b><br>• Ani: ${f(3,4)} m = 0,75 m<br>• Budi: 0,82 m<br>• Cici: 70% m = 0,70 m<br>• Dedi: ${f(4,5)} m = 0,80 m<br>Pita paling panjang adalah milik <b>Budi</b> (0,82 m).`
+            },
+            {
+                id: 16,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Urutkan bilangan berikut dari yang <b>TERKECIL</b>: <br><div class="my-2 text-center font-bold text-teal-800">-1,8 ; -${f(7,4)} ; -1,2 ; -1${f(1,2)}</div>`,
+                opts: [`-1,8 ; -${f(7,4)} ; -1${f(1,2)} ; -1,2`, `-${f(7,4)} ; -1,8 ; -1${f(1,2)} ; -1,2`, `-1,2 ; -1${f(1,2)} ; -${f(7,4)} ; -1,8`],
+                correct: `-1,8 ; -${f(7,4)} ; -1${f(1,2)} ; -1,2`,
+                exp: `<b>Penyelesaian:</b><br>Konversi ke desimal:<br>• -1,8<br>• -${f(7,4)} = -1,75<br>• -1,2<br>• -1${f(1,2)} = -1,50<br>Dari terkecil ke terbesar: -1,8 ➔ -1,75 (-${f(7,4)}) ➔ -1,50 (-1${f(1,2)}) ➔ -1,2.`
+            },
+            {
+                id: 17,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Diketahui empat pecahan: <b>${f(1,3)}</b>, <b>${f(2,3)}</b>, <b>${f(3,10)}</b>, dan <b>${f(1,4)}</b>. Urutan dari yang <b>TERKECIL</b> adalah...`,
+                opts: [`${f(1,4)}, ${f(3,10)}, ${f(1,3)}, ${f(2,3)}`, `${f(3,10)}, ${f(1,4)}, ${f(1,3)}, ${f(2,3)}`, `${f(1,4)}, ${f(1,3)}, ${f(3,10)}, ${f(2,3)}`],
+                correct: `${f(1,4)}, ${f(3,10)}, ${f(1,3)}, ${f(2,3)}`,
+                exp: `<b>Penyelesaian:</b><br>Ubah ke desimal:<br>• ${f(1,3)} ≈ 0,333<br>• ${f(2,3)} ≈ 0,667<br>• ${f(3,10)} = 0,300<br>• ${f(1,4)} = 0,250<br>Urutan terkecil ke terbesar: 0,250 (${f(1,4)}) ➔ 0,300 (${f(3,10)}) ➔ 0,333 (${f(1,3)}) ➔ 0,667 (${f(2,3)}).`
+            },
+            {
+                id: 18,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Empat pelari menempuh jarak yang sama dalam waktu: Roni (0,45 jam), Sinta (${f(2,5)} jam), Tono (42% jam), dan Uli (${f(3,8)} jam). Urutan pelari dari yang <b>PALING CEPAT</b> (waktu tersingkat) adalah...`,
+                opts: ["Uli, Sinta, Tono, Roni", "Roni, Tono, Sinta, Uli", "Sinta, Uli, Tono, Roni"],
+                correct: "Uli, Sinta, Tono, Roni",
+                exp: `<b>Penyelesaian:</b><br>Konversi waktu ke desimal:<br>• Roni = 0,450 jam<br>• Sinta = ${f(2,5)} = 0,400 jam<br>• Tono = 42% = 0,420 jam<br>• Uli = ${f(3,8)} = 0,375 jam<br>Paling cepat = waktu tercepat (paling kecil): Uli (0,375) ➔ Sinta (0,400) ➔ Tono (0,420) ➔ Roni (0,450).`
+            },
+            {
+                id: 19,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: "Manakah urutan bilangan rasional dari yang <b>TERBESAR ke TERKECIL</b> yang tepat?",
+                opts: [`0,9 ; ${f(4,5)} ; 75% ; ${f(2,3)}`, `${f(4,5)} ; 0,9 ; 75% ; ${f(2,3)}`, `0,9 ; 75% ; ${f(4,5)} ; ${f(2,3)}`],
+                correct: `0,9 ; ${f(4,5)} ; 75% ; ${f(2,3)}`,
+                exp: `<b>Penyelesaian:</b><br>• 0,9 = 0,900<br>• ${f(4,5)} = 0,800<br>• 75% = 0,750<br>• ${f(2,3)} ≈ 0,667<br>Urutan sudah tepat dari terbesar: 0,900 ➔ 0,800 ➔ 0,750 ➔ 0,667.`
+            },
+            {
+                id: 20,
+                cat: 2,
+                catName: "Mengurutkan Bilangan Rasional",
+                q: `Susunlah bilangan rasional berikut dari yang <b>TERKECIL</b>: <br><div class="my-2 text-center font-bold text-teal-800">-0,4 ; -${f(1,2)} ; 0 ; ${f(1,4)} ; -0,1</div>`,
+                opts: [`-${f(1,2)} ; -0,4 ; -0,1 ; 0 ; ${f(1,4)}`, `-0,4 ; -${f(1,2)} ; -0,1 ; 0 ; ${f(1,4)}`, `${f(1,4)} ; 0 ; -0,1 ; -0,4 ; -${f(1,2)}`],
+                correct: `-${f(1,2)} ; -0,4 ; -0,1 ; 0 ; ${f(1,4)}`,
+                exp: `<b>Penyelesaian:</b><br>Ubah ke desimal:<br> -${f(1,2)} = -0,5. <br>Urutan dari terkecil ke terbesar: -0,5 (-${f(1,2)}) ➔ -0,4 ➔ -0,1 ➔ 0 ➔ 0,25 (${f(1,4)}).`
+            },
+
+            // ==========================================
+            // KATEGORI 3: OPERASI HITUNG DASAR BILANGAN RASIONAL (Soal 21-30)
+            // ==========================================
+            {
+                id: 21,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: `Hasil dari penjumlahan pecahan berikut adalah:<br><div class="my-2 text-center text-xl font-bold">${f(5,6)} + ${f(3,4)} = ...</div>`,
+                opts: [`1${f(7,12)}`, `1${f(5,12)}`, `1${f(1,4)}`],
+                correct: `1${f(7,12)}`,
+                exp: `<b>Penyelesaian:</b><br>1. Samakan penyebut ke KPK(6, 4) = 12:<br>• ${f(5,6)} = ${f(10,12)}<br>• ${f(3,4)} = ${f(9,12)}<br>2. Jumlahkan: ${f(10,12)} + ${f(9,12)} = ${f(19,12)} = <b>1${f(7,12)}</b>.`
+            },
+            {
+                id: 22,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: `Hasil dari pengurangan pecahan campuran <b>2${f(1,3)} - 1${f(5,6)}</b> adalah...`,
+                opts: [`${f(1,2)}`, `${f(1,3)}`, `${f(2,3)}`],
+                correct: `${f(1,2)}`,
+                exp: `<b>Penyelesaian:</b><br>1. Ubah ke pecahan biasa: 2${f(1,3)} = ${f(7,3)} dan 1${f(5,6)} = ${f(11,6)}.<br>2. Samakan penyebut: ${f(7,3)} = ${f(14,6)}.<br>3. Kurangkan: ${f(14,6)} - ${f(11,6)} = ${f(3,6)} = <b>${f(1,2)}</b>.`
+            },
+            {
+                id: 23,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: "Hitunglah hasil penjumlahan desimal berikut:<br><div class='my-2 text-center text-xl font-bold'>-2,45 + 1,8 = ...</div>",
+                opts: ["-0,65", "-4,25", "0,65"],
+                correct: "-0,65",
+                exp: "<b>Penyelesaian:</b><br>Karena beda tanda, kurangkan angka besar dengan angka kecil: 2,45 - 1,80 = 0,65.<br>Karena angka terbesar bernilai negatif (-2,45), hasilnya <b>-0,65</b>."
+            },
+            {
+                id: 24,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: `Hasil perkalian pecahan <b>${f(4,9)} × ${f(3,8)}</b> dalam bentuk paling sederhana adalah...`,
+                opts: [`${f(1,6)}`, `${f(1,8)}`, `${f(1,12)}`],
+                correct: `${f(1,6)}`,
+                exp: `<b>Penyelesaian:</b><br>Kalikan pembilang dengan pembilang, penyebut dengan penyebut:<br>(4 × 3) / (9 × 8) = ${f(12,72)}.<br>Sederhanakan dengan membagi 12: ${f(12,72)} = <b>${f(1,6)}</b>.`
+            },
+            {
+                id: 25,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: `Hasil pembagian pecahan <b>${f(5,8)} ÷ ${f(3,4)}</b> adalah...`,
+                opts: [`${f(5,6)}`, `${f(15,32)}`, `1${f(1,4)}`],
+                correct: `${f(5,6)}`,
+                exp: `<b>Penyelesaian:</b><br>Ubah pembagian menjadi perkalian dengan membalik pecahan kedua:<br>${f(5,8)} ÷ ${f(3,4)} = ${f(5,8)} × ${f(4,3)} = ${f(20,24)}.<br>Sederhanakan dengan membagi 4: ${f(20,24)} = <b>${f(5,6)}</b>.`
+            },
+            {
+                id: 26,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: "Hitunglah hasil perkalian desimal negatif berikut:<br><div class='my-2 text-center text-xl font-bold'>-1,2 × (-0,5) = ...</div>",
+                opts: ["0,6", "-0,6", "-6,0"],
+                correct: "0,6",
+                exp: "<b>Penyelesaian:</b><br>Negatif dikali negatif menghasilkan positif (+).<br>1,2 × 0,5 = <b>0,6</b>."
+            },
+            {
+                id: 27,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: "Hasil dari pembagian desimal <b>-3,6 ÷ 0,9</b> adalah...",
+                opts: ["-4", "-0,4", "4"],
+                correct: "-4",
+                exp: "<b>Penyelesaian:</b><br>Negatif dibagi positif menghasilkan negatif (-).<br>3,6 ÷ 0,9 = 36 ÷ 9 = 4.<br>Maka hasilnya adalah <b>-4</b>."
+            },
+            {
+                id: 28,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: `Berapakah hasil dari <b>3${f(1,2)} × 1${f(3,7)}</b>?`,
+                opts: ["5", `4${f(1,2)}`, `5${f(1,4)}`],
+                correct: "5",
+                exp: `<b>Penyelesaian:</b><br>1. Ubah ke pecahan biasa: 3${f(1,2)} = ${f(7,2)} dan 1${f(3,7)} = ${f(10,7)}.<br>2. Kalikan: (7 × 10) / (2 × 7) = ${f(70,14)} = <b>5</b>.`
+            },
+            {
+                id: 29,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: `Hitunglah hasil penjumlahan desimal dan pecahan berikut:<br><div class='my-2 text-center text-xl font-bold'>0,75 + ${f(2,5)} = ...</div>`,
+                opts: ["1,15", "1,05", "0,95"],
+                correct: "1,15",
+                exp: `<b>Penyelesaian:</b><br>Ubah pecahan ${f(2,5)} ke desimal: ${f(2,5)} = 0,40.<br>Jumlahkan: 0,75 + 0,40 = <b>1,15</b>.`
+            },
+            {
+                id: 30,
+                cat: 3,
+                catName: "Operasi Hitung Dasar",
+                q: `Hasil pengurangan dari <b>-${f(3,4)} - (-${f(1,2)})</b> adalah...`,
+                opts: [`-${f(1,4)}`, `-1${f(1,4)}`, `${f(1,4)}`],
+                correct: `-${f(1,4)}`,
+                exp: `<b>Penyelesaian:</b><br>-${f(3,4)} - (-${f(1,2)}) = -${f(3,4)} + ${f(1,2)} = -${f(3,4)} + ${f(2,4)} = <b>-${f(1,4)}</b> (atau -0,25).`
+            },
+
+            // ==========================================
+            // KATEGORI 4: OPERASI CAMPURAN & SOAL CERITA (Soal 31-40)
+            // ==========================================
+            {
+                id: 31,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: `Hitung hasil operasi campuran pecahan berikut:<br><div class="my-2 text-center text-xl font-bold">${f(3,4)} + ${f(1,2)} × ${f(2,3)} = ...</div>`,
+                opts: [`1${f(1,12)}`, `${f(5,6)}`, `1${f(1,4)}`],
+                correct: `1${f(1,12)}`,
+                exp: `<b>Penyelesaian:</b><br>1. Utamakan perkalian: ${f(1,2)} × ${f(2,3)} = ${f(2,6)} = ${f(1,3)}.<br>2. Lakukan penjumlahan: ${f(3,4)} + ${f(1,3)} = ${f(9,12)} + ${f(4,12)} = ${f(13,12)} = <b>1${f(1,12)}</b>.`
+            },
+            {
+                id: 32,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: `Hasil dari operasi dalam kurung berikut adalah:<br><div class="my-2 text-center text-xl font-bold">(${f(5,6)} - ${f(1,3)}) ÷ ${f(3,4)} = ...</div>`,
+                opts: [`${f(2,3)}`, `${f(3,4)}`, `${f(1,2)}`],
+                correct: `${f(2,3)}`,
+                exp: `<b>Penyelesaian:</b><br>1. Kerjakan dalam kurung terlebih dahulu: ${f(5,6)} - ${f(1,3)} = ${f(5,6)} - ${f(2,6)} = ${f(3,6)} = ${f(1,2)}.<br>2. Lakukan pembagian: ${f(1,2)} ÷ ${f(3,4)} = ${f(1,2)} × ${f(4,3)} = ${f(4,6)} = <b>${f(2,3)}</b>.`
+            },
+            {
+                id: 33,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: "Hitunglah hasil dari: <b>1,5 + 2,4 × 0,5 - 0,8</b>",
+                opts: ["1,9", "1,15", "2,1"],
+                correct: "1,9",
+                exp: "<b>Penyelesaian:</b><br>1. Perkalian dulu: 2,4 × 0,5 = 1,2.<br>2. Operasi dari kiri ke kanan: 1,5 + 1,2 - 0,8 = 2,7 - 0,8 = <b>1,9</b>."
+            },
+            {
+                id: 34,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: "Hasil dari operasi campuran desimal berikut adalah:<br><div class='my-2 text-center text-xl font-bold'>-2,5 × (0,4 + 0,8) ÷ 0,6 = ...</div>",
+                opts: ["-5", "-3", "5"],
+                correct: "-5",
+                exp: "<b>Penyelesaian:</b><br>1. Dalam kurung: 0,4 + 0,8 = 1,2.<br>2. Perkalian: -2,5 × 1,2 = -3,0.<br>3. Pembagian: -3,0 ÷ 0,6 = <b>-5</b>."
+            },
+            {
+                id: 35,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: `Ibu memiliki tepung sebanyak 3${f(1,2)} kg. Ibu menggunakan 1${f(1,4)} kg untuk membuat kue dan membeli lagi 2${f(1,3)} kg. Berapa kg total tepung Ibu sekarang?`,
+                opts: [`4${f(7,12)} kg`, `4${f(1,2)} kg`, `4${f(5,6)} kg`],
+                correct: `4${f(7,12)} kg`,
+                exp: `<b>Penyelesaian:</b><br>Operasi: 3${f(1,2)} - 1${f(1,4)} + 2${f(1,3)}.<br>Ubah ke pecahan biasa dengan penyebut 12:<br>• 3${f(1,2)} = ${f(7,2)} = ${f(42,12)}<br>• 1${f(1,4)} = ${f(5,4)} = ${f(15,12)}<br>• 2${f(1,3)} = ${f(7,3)} = ${f(28,12)}<br>Hasil: (42 - 15 + 28) / 12 = ${f(55,12)} = <b>4${f(7,12)} kg</b>.`
+            },
+            {
+                id: 36,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: `Sebuah tali sepanjang 12 meter dipotong-potong menjadi beberapa bagian yang masing-masing panjangnya ${f(3,4)} meter. Berapa banyak potongan tali yang diperoleh?`,
+                opts: ["16 potongan", "9 potongan", "15 potongan"],
+                correct: "16 potongan",
+                exp: `<b>Penyelesaian:</b><br>Banyak potongan = Total Panjang ÷ Panjang Per Potongan<br>= 12 ÷ ${f(3,4)} = 12 × ${f(4,3)} = ${f(48,3)} = <b>16 potongan</b>.`
+            },
+            {
+                id: 37,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: `Pak Budi memiliki lahan seluas 600 m². Sebanyak ${f(1,3)} bagian ditanami jagung, 25% ditanami singkong, dan sisanya ditanami cabai. Berapa m² luas lahan yang ditanami cabai?`,
+                opts: ["250 m²", "200 m²", "300 m²"],
+                correct: "250 m²",
+                exp: `<b>Penyelesaian:</b><br>• Lahan Jagung = ${f(1,3)} × 600 = 200 m²<br>• Lahan Singkong = 25% × 600 = 0,25 × 600 = 150 m²<br>• Total Jagung + Singkong = 350 m²<br>• Sisa Cabai = 600 - 350 = <b>250 m²</b>.`
+            },
+            {
+                id: 38,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: "Suhu di dalam kulkas mula-mula -4,5 °C. Ketika listrik padam, suhu naik 1,2 °C setiap 10 menit. Berapa suhu di dalam kulkas setelah listrik padam selama 30 menit?",
+                opts: ["-0,9 °C", "-1,2 °C", "0,9 °C"],
+                correct: "-0,9 °C",
+                exp: "<b>Penyelesaian:</b><br>1. Banyak kenaikan suhu = (30 menit ÷ 10 menit) × 1,2 °C = 3 × 1,2 = 3,6 °C.<br>2. Suhu akhir = Suhu Awal + Total Kenaikan = -4,5 °C + 3,6 °C = <b>-0,9 °C</b>."
+            },
+            {
+                id: 39,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: `Hitunglah nilai dari operasi campuran berikut:<br><div class="my-2 text-center text-xl font-bold">2${f(1,4)} ÷ (0,5 + ${f(1,4)}) × 1,2 = ...</div>`,
+                opts: ["3,6", "2,4", "4,2"],
+                correct: "3,6",
+                exp: `<b>Penyelesaian:</b><br>1. Kerjakan dalam kurung: 0,5 + ${f(1,4)} = 0,50 + 0,25 = 0,75.<br>2. Pembagian: 2${f(1,4)} ÷ 0,75 = 2,25 ÷ 0,75 = 3.<br>3. Perkalian: 3 × 1,2 = <b>3,6</b>.`
+            },
+            {
+                id: 40,
+                cat: 4,
+                catName: "Operasi Campuran & Soal Cerita",
+                q: `Seorang pedagang buah membeli 40 kg mangga. Sebanyak ${f(1,5)} bagian mangga ternyata busuk. Sisa mangga yang bagus dijual dengan harga Rp 15.000,00 per kg. Berapa total uang hasil penjualan mangga bagus tersebut?`,
+                opts: ["Rp 480.000,00", "Rp 500.000,00", "Rp 600.000,00"],
+                correct: "Rp 480.000,00",
+                exp: `<b>Penyelesaian:</b><br>1. Banyak mangga busuk = ${f(1,5)} × 40 = 8 kg.<br>2. Banyak mangga bagus = 40 - 8 = 32 kg.<br>3. Total uang penjualan = 32 kg × Rp 15.000,00 = <b>Rp 480.000,00</b>.`
+            }
+        ];
+
+        let currentMode = 'practice'; // 'practice' or 'exam'
+        let currentCategoryFilter = 'all';
+        let userAnswers = new Array(40).fill(null);
+        let answeredStatus = new Array(40).fill(false);
+        let timerInterval = null;
+        let secondsElapsed = 0;
+
+        // Initialize quiz
+        function initApp() {
+            renderQuestions();
+            updateStats();
+            renderMapGrid();
+        }
+
+        // Mode Switcher
+        function switchMode(mode) {
+            SoundFX.playClick();
+            currentMode = mode;
+
+            const btnPractice = document.getElementById('btn-mode-practice');
+            const btnExam = document.getElementById('btn-mode-exam');
+            const modeBadge = document.getElementById('mode-badge');
+            const submitBar = document.getElementById('exam-submit-bar');
+            const timerDisplay = document.getElementById('timer-display');
+
+            if (mode === 'practice') {
+                btnPractice.className = "comic-btn px-3 py-1.5 bg-amber-400 text-slate-900 border-2 border-slate-900 rounded-xl text-xs font-black";
+                btnExam.className = "comic-btn px-3 py-1.5 bg-slate-200 text-slate-700 border-2 border-slate-900 rounded-xl text-xs font-black";
+                modeBadge.innerHTML = `<i class="fa-solid fa-gamepad text-amber-600"></i> Mode Latihan`;
+                submitBar.classList.add('hidden');
+                timerDisplay.classList.add('hidden');
+                stopTimer();
+            } else {
+                btnExam.className = "comic-btn px-3 py-1.5 bg-amber-400 text-slate-900 border-2 border-slate-900 rounded-xl text-xs font-black";
+                btnPractice.className = "comic-btn px-3 py-1.5 bg-slate-200 text-slate-700 border-2 border-slate-900 rounded-xl text-xs font-black";
+                modeBadge.innerHTML = `<i class="fa-solid fa-stopwatch text-rose-500"></i> Mode Ujian`;
+                submitBar.classList.remove('hidden');
+                timerDisplay.classList.remove('hidden');
+                startTimer();
+            }
+
+            renderQuestions();
+        }
+
+        // Category Filter
+        function filterCategory(cat) {
+            SoundFX.playClick();
+            currentCategoryFilter = cat;
+
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`cat-tab-${i}`);
+                if (cat === i) {
+                    btn.className = "comic-btn px-4 py-2 bg-teal-500 text-white border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
+                } else {
+                    btn.className = "comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
+                }
+            }
+            const allBtn = document.getElementById('cat-tab-all');
+            if (cat === 'all') {
+                allBtn.className = "comic-btn px-4 py-2 bg-teal-500 text-white border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
+            } else {
+                allBtn.className = "comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
+            }
+
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const filteredData = quizData.filter(q => currentCategoryFilter === 'all' || q.cat === currentCategoryFilter);
+
+            filteredData.forEach(q => {
+                const idx = q.id - 1; // 0-indexed
+                const card = document.createElement('div');
+                card.id = `question-card-${q.id}`;
+                card.className = "bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 comic-card space-y-4";
+
+                const isAnswered = answeredStatus[idx];
+                const selectedOpt = userAnswers[idx];
+
+                // FIX: Passing index (optIdx) to selectAnswer instead of string HTML literals to avoid attribute syntax errors!
+                let optionsHTML = q.opts.map((opt, optIdx) => {
+                    let btnClass = "comic-btn py-3 px-4 bg-slate-50 hover:bg-teal-50 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-800 text-left flex items-center justify-between";
+                    
+                    if (isAnswered) {
+                        if (currentMode === 'practice') {
+                            if (opt === q.correct) {
+                                btnClass = "py-3 px-4 bg-emerald-400 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-900 flex items-center justify-between";
+                            } else if (opt === selectedOpt) {
+                                btnClass = "py-3 px-4 bg-rose-400 text-white border-2 border-slate-900 rounded-2xl font-black text-sm flex items-center justify-between";
+                            } else {
+                                btnClass = "py-3 px-4 bg-slate-100 border-2 border-slate-300 rounded-2xl font-bold text-sm text-slate-400 opacity-50 flex items-center justify-between";
+                            }
+                        } else {
+                            // Exam mode selection visual
+                            if (opt === selectedOpt) {
+                                btnClass = "py-3 px-4 bg-amber-300 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-900 flex items-center justify-between";
+                            } else {
+                                btnClass = "py-3 px-4 bg-slate-50 border-2 border-slate-300 rounded-2xl font-medium text-sm text-slate-600 flex items-center justify-between";
+                            }
+                        }
+                    }
+
+                    return `
+                        <button onclick="selectAnswer(${q.id}, ${optIdx})" ${isAnswered && currentMode === 'practice' ? 'disabled' : ''} class="${btnClass}">
+                            <span>${opt}</span>
+                            ${isAnswered && currentMode === 'practice' && opt === q.correct ? '<i class="fa-solid fa-circle-check text-slate-900"></i>' : ''}
+                            ${isAnswered && currentMode === 'practice' && opt === selectedOpt && opt !== q.correct ? '<i class="fa-solid fa-circle-xmark text-white"></i>' : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                let statusBadgeHTML = `<span class="text-xs font-black text-slate-400">Belum dijawab</span>`;
+                if (isAnswered) {
+                    if (currentMode === 'practice') {
+                        if (selectedOpt === q.correct) {
+                            statusBadgeHTML = `<span class="text-xs font-black text-emerald-600 bg-emerald-100 px-2.5 py-1 rounded-lg border border-slate-900">✅ Benar (+25)</span>`;
+                        } else {
+                            statusBadgeHTML = `<span class="text-xs font-black text-rose-600 bg-rose-100 px-2.5 py-1 rounded-lg border border-slate-900">❌ Salah</span>`;
+                        }
+                    } else {
+                        statusBadgeHTML = `<span class="text-xs font-black text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg border border-slate-900">✏️ Terjawab</span>`;
+                    }
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 bg-teal-200 border-2 border-slate-900 rounded-xl text-xs font-black text-teal-900">
+                                Soal #${q.id}
+                            </span>
+                            <span class="text-xs font-bold text-slate-500 uppercase">${q.catName}</span>
+                        </div>
+                        <div id="status-badge-${q.id}">${statusBadgeHTML}</div>
+                    </div>
+
+                    <div class="bg-slate-50 border-2 border-slate-900 p-4 rounded-2xl text-slate-900 text-sm sm:text-base font-bold leading-relaxed">
+                        ${q.q}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        ${optionsHTML}
+                    </div>
+
+                    <!-- Explanation Box for Practice Mode -->
+                    <div id="explain-${q.id}" class="${isAnswered && currentMode === 'practice' ? '' : 'hidden'} bg-teal-50 border-2 border-slate-900 p-4 rounded-2xl text-xs sm:text-sm font-semibold text-slate-800 space-y-1">
+                        <div class="text-teal-900 font-black flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i> Pembahasan Lengkap:
+                        </div>
+                        <div>${q.exp}</div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Answer Selection Handler using Option Index
+        function selectAnswer(qId, optIdx) {
+            const idx = qId - 1;
+            const q = quizData[idx];
+            const selectedOpt = q.opts[optIdx];
+
+            if (currentMode === 'practice' && answeredStatus[idx]) return;
+
+            userAnswers[idx] = selectedOpt;
+            answeredStatus[idx] = true;
+
+            if (currentMode === 'practice') {
+                if (selectedOpt === q.correct) {
+                    SoundFX.playSuccess();
+                } else {
+                    SoundFX.playWrong();
+                }
+            } else {
+                SoundFX.playClick();
+            }
+
+            updateStats();
+            renderQuestions();
+            renderMapGrid();
+        }
+
+        function updateStats() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            let answeredTotal = 0;
+
+            userAnswers.forEach((ans, i) => {
+                if (ans !== null) {
+                    answeredTotal++;
+                    if (ans === quizData[i].correct) {
+                        correctCount++;
+                    } else {
+                        wrongCount++;
+                    }
+                }
+            });
+
+            const score = correctCount * 25; // 40 * 25 = 1000 total score
+            const accuracy = answeredTotal > 0 ? Math.round((correctCount / answeredTotal) * 100) : 0;
+
+            document.getElementById('score-display').textContent = score;
+            document.getElementById('accuracy-display').textContent = accuracy;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('wrong-count').textContent = wrongCount;
+            document.getElementById('answered-count-badge').textContent = answeredTotal;
+        }
+
+        // Timer Functions
+        function startTimer() {
+            secondsElapsed = 0;
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+                const secs = (secondsElapsed % 60).toString().padStart(2, '0');
+                const timerClock = document.getElementById('timer-clock');
+                if (timerClock) timerClock.textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function toggleMapDrawer() {
+            SoundFX.playClick();
+            const modal = document.getElementById('map-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function renderMapGrid() {
+            const container = document.getElementById('map-grid-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (let i = 0; i < 40; i++) {
+                const qNum = i + 1;
+                const isAns = answeredStatus[i];
+                const isCorrect = userAnswers[i] === quizData[i].correct;
+
+                let btnBg = "bg-white text-slate-800 hover:bg-slate-100";
+                if (isAns) {
+                    if (currentMode === 'practice') {
+                        btnBg = isCorrect ? "bg-emerald-400 text-slate-900 font-black" : "bg-rose-400 text-white font-black";
+                    } else {
+                        btnBg = "bg-amber-300 text-slate-900 font-black";
+                    }
+                }
+
+                const btn = document.createElement('button');
+                btn.className = `p-2.5 rounded-xl border-2 border-slate-900 text-xs font-bold transition-all ${btnBg}`;
+                btn.innerHTML = `${qNum}`;
+                btn.onclick = () => {
+                    toggleMapDrawer();
+                    filterCategory(quizData[i].cat);
+                    setTimeout(() => {
+                        const el = document.getElementById(`question-card-${qNum}`);
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        function submitExam() {
+            SoundFX.playFanfare();
+            stopTimer();
+
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            userAnswers.forEach((ans, i) => {
+                if (ans === quizData[i].correct) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const score = correctCount * 25;
+            const accuracy = Math.round((correctCount / 40) * 100);
+
+            document.getElementById('final-score-text').textContent = `${score} / 1000`;
+            document.getElementById('final-accuracy-text').textContent = `${accuracy}%`;
+            document.getElementById('final-correct-text').textContent = correctCount;
+            document.getElementById('final-wrong-text').textContent = wrongCount;
+
+            // Grade Badge & Emoji
+            const emojiEl = document.getElementById('result-emoji');
+            const badgeEl = document.getElementById('result-grade-badge');
+            const subtitleEl = document.getElementById('result-subtitle');
+
+            if (score >= 900) {
+                emojiEl.textContent = '🏆';
+                badgeEl.textContent = 'MASTER BILANGAN RASIONAL';
+                badgeEl.className = "px-3 py-1 bg-amber-300 border-2 border-slate-900 rounded-xl text-xs font-black uppercase text-slate-900";
+                subtitleEl.textContent = 'Luar Biasa! Pemahaman bilangan rasionalmu sempurna!';
+            } else if (score >= 700) {
+                emojiEl.textContent = '🌟';
+                badgeEl.textContent = 'HEBAT & SANGAT BAIK';
+                badgeEl.className = "px-3 py-1 bg-teal-300 border-2 border-slate-900 rounded-xl text-xs font-black uppercase text-slate-900";
+                subtitleEl.textContent = 'Kerja bagus! Kamu sudah menguasai sebagian besar konsep.';
+            } else {
+                emojiEl.textContent = '📚';
+                badgeEl.textContent = 'TERUSKAN BELAJAR';
+                badgeEl.className = "px-3 py-1 bg-indigo-200 border-2 border-slate-900 rounded-xl text-xs font-black uppercase text-slate-900";
+                subtitleEl.textContent = 'Jangan menyerah! Pelajari pembahasan untuk meningkatkan skor.';
+            }
+
+            // Category Breakdown
+            const breakdownContainer = document.getElementById('category-breakdown-list');
+            breakdownContainer.innerHTML = '';
+
+            for (let catId = 1; catId <= 4; catId++) {
+                const catQuestions = quizData.filter(q => q.cat === catId);
+                let catCorrect = 0;
+                catQuestions.forEach(q => {
+                    if (userAnswers[q.id - 1] === q.correct) catCorrect++;
+                });
+
+                const catPercent = Math.round((catCorrect / catQuestions.length) * 100);
+                const catName = catQuestions[0].catName;
+
+                const row = document.createElement('div');
+                row.className = "flex justify-between items-center bg-white border border-slate-300 p-2 rounded-xl";
+                row.innerHTML = `
+                    <span>${catName}</span>
+                    <span class="font-black text-slate-900">${catCorrect}/10 (${catPercent}%)</span>
+                `;
+                breakdownContainer.appendChild(row);
+            }
+
+            document.getElementById('result-modal').classList.remove('hidden');
+        }
+
+        function closeResultModal() {
+            SoundFX.playClick();
+            document.getElementById('result-modal').classList.add('hidden');
+            // Switch to practice mode automatically so user can review explanations
+            switchMode('practice');
+        }
+
+        function restartQuiz() {
+            SoundFX.playClick();
+            userAnswers = new Array(40).fill(null);
+            answeredStatus = new Array(40).fill(false);
+            document.getElementById('result-modal').classList.add('hidden');
+            switchMode('practice');
+            filterCategory('all');
+            updateStats();
+            renderMapGrid();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // On Page Load
+        window.onload = function() {
+            initApp();
+        };
+    </script>
+</body>
+</html>
