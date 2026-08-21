@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Interaktif Bilangan Rasional - 40 Soal Lengkap</title>
+    <title>Quiz Interaktif Bilangan Rasional - 40 Soal Navigasi Cerdas</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -35,23 +35,29 @@
     </script>
 
     <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden; /* Mencegah seluruh halaman bergulir ke bawah */
+        }
         body {
             font-family: 'Fredoka', 'Quicksand', sans-serif;
             background: linear-gradient(135deg, #E0F2FE 0%, #FEF3C7 50%, #F3E8FF 100%);
-            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
         .comic-card {
-            box-shadow: 0 8px 0px 0px rgba(15, 23, 42, 0.15);
+            box-shadow: 0 6px 0px 0px rgba(15, 23, 42, 0.15);
         }
         .comic-btn {
             transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 4px 0px 0px #1e293b;
         }
-        .comic-btn:hover {
+        .comic-btn:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 6px 0px 0px #1e293b;
         }
-        .comic-btn:active {
+        .comic-btn:active:not(:disabled) {
             transform: translateY(2px);
             box-shadow: 0 2px 0px 0px #1e293b;
         }
@@ -60,10 +66,10 @@
         }
         @keyframes bounceGentle {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-4px); }
         }
 
-        /* Standard CSS Vertical Fraction Display (Math/LaTeX Style) */
+        /* Standard Vertical Fraction Display (Math/LaTeX Style) */
         .frac {
             display: inline-flex;
             flex-direction: column;
@@ -84,22 +90,21 @@
             display: block;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
+        /* Custom Scrollbar for Inner Card */
+        .scrollable-card::-webkit-scrollbar {
             width: 6px;
-            height: 6px;
         }
-        ::-webkit-scrollbar-track {
+        .scrollable-card::-webkit-scrollbar-track {
             background: #f1f5f9;
             border-radius: 10px;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #94a3b8;
+        .scrollable-card::-webkit-scrollbar-thumb {
+            background: #0d9488;
             border-radius: 10px;
         }
     </style>
 </head>
-<body class="text-slate-800 pb-16">
+<body class="text-slate-800">
 
     <script>
         // Web Audio API Sound Effects
@@ -192,134 +197,112 @@
         }
     </script>
 
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-4 border-slate-900 px-4 py-3 shadow-md">
+    <!-- Sticky App Header -->
+    <header class="bg-white/95 backdrop-blur-md border-b-4 border-slate-900 px-3 py-2.5 shadow-md flex-none z-30">
         <div class="max-w-5xl mx-auto flex justify-between items-center gap-2">
-            <div class="flex items-center gap-3">
-                <span class="text-3xl bounce-gentle">📐</span>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="text-2xl sm:text-3xl bounce-gentle">📐</span>
                 <div>
-                    <h1 class="text-base sm:text-xl font-black text-slate-900 leading-tight">QUIZ BILANGAN RASIONAL</h1>
-                    <p class="text-xs font-bold text-teal-600">40 Soal Interaktif Matematika</p>
+                    <h1 class="text-sm sm:text-lg font-black text-slate-900 leading-tight">QUIZ BILANGAN RASIONAL</h1>
+                    <p class="text-[10px] sm:text-xs font-bold text-teal-600 hidden sm:block">40 Soal Interaktif Matematika</p>
                 </div>
             </div>
             
-            <div class="flex items-center gap-2">
-                <!-- Mode Badge -->
-                <div id="mode-badge" class="hidden sm:flex items-center gap-1.5 bg-amber-100 border-2 border-slate-900 px-3 py-1 rounded-xl text-xs font-black text-amber-900">
-                    <i class="fa-solid fa-gamepad text-amber-600"></i> Mode Latihan
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Auto Save Status Indicator -->
+                <div id="save-indicator" class="hidden md:flex items-center gap-1 bg-emerald-100 text-emerald-800 border border-slate-900 px-2 py-1 rounded-lg text-[10px] font-black">
+                    <i class="fa-solid fa-floppy-disk text-emerald-600"></i> Auto-Saved
                 </div>
-                
+
+                <!-- Timer Badge -->
+                <div class="bg-slate-100 border-2 border-slate-900 px-2.5 py-1 rounded-xl text-xs font-black text-slate-800 flex items-center gap-1">
+                    ⏱️ <span id="timer-clock">00:00</span>
+                </div>
+
                 <!-- Sound Toggle -->
-                <button id="sound-btn" onclick="SoundFX.toggleSound()" class="w-10 h-10 bg-amber-100 hover:bg-amber-200 border-2 border-slate-900 rounded-2xl flex items-center justify-center text-slate-800 font-bold transition-all" title="Toggle Suara">
+                <button id="sound-btn" onclick="SoundFX.toggleSound()" class="w-8 h-8 sm:w-9 sm:h-9 bg-amber-100 hover:bg-amber-200 border-2 border-slate-900 rounded-xl flex items-center justify-center text-slate-800 text-xs sm:text-sm font-bold transition-all" title="Toggle Suara">
                     <i class="fa-solid fa-volume-high"></i>
                 </button>
 
                 <!-- Map Drawer Toggle -->
-                <button onclick="toggleMapDrawer()" class="comic-btn px-3 py-2 bg-teal-400 hover:bg-teal-300 text-slate-900 border-2 border-slate-900 rounded-2xl text-xs font-black flex items-center gap-1.5">
-                    <i class="fa-solid fa-border-all"></i> Peta Soal (<span id="answered-count-badge">0</span>/40)
+                <button onclick="toggleMapDrawer()" class="comic-btn px-2.5 py-1.5 bg-teal-400 hover:bg-teal-300 text-slate-900 border-2 border-slate-900 rounded-xl text-xs font-black flex items-center gap-1">
+                    <i class="fa-solid fa-border-all"></i> <span class="hidden sm:inline">Peta Soal</span> (<span id="answered-count-badge">0</span>/40)
+                </button>
+
+                <!-- Reset Button -->
+                <button onclick="confirmReset()" class="w-8 h-8 sm:w-9 sm:h-9 bg-rose-100 hover:bg-rose-200 border-2 border-slate-900 rounded-xl flex items-center justify-center text-rose-700 text-xs sm:text-sm font-bold transition-all" title="Reset/Mulai Ulang Progres">
+                    <i class="fa-solid fa-rotate-right"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+    <!-- Main Full Height Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-5 flex flex-col justify-between overflow-hidden">
 
-        <section class="bg-white rounded-3xl border-4 border-slate-900 p-5 sm:p-6 comic-card relative overflow-hidden">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="space-y-1">
-                    <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 bg-teal-500 border-2 border-slate-900 rounded-xl text-xs font-black uppercase text-white">4 Kategori Utama</span>
-                        <span id="timer-display" class="hidden px-3 py-1 bg-rose-500 border-2 border-slate-900 rounded-xl text-xs font-black text-white">⏱️ <span id="timer-clock">00:00</span></span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900">Uji Penguasaan Bilangan Rasional</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 font-semibold">
-                        Latih keahlianmu dalam membandingkan, mengurutkan, serta operasi hitung dasar dan campuran!
-                    </p>
-                </div>
-
-                <!-- Mode Selector Controls -->
-                <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-2 border-2 border-slate-900 rounded-2xl">
-                    <button id="btn-mode-practice" onclick="switchMode('practice')" class="comic-btn px-3 py-1.5 bg-amber-400 text-slate-900 border-2 border-slate-900 rounded-xl text-xs font-black">
-                        💡 Mode Latihan (Langsung Cek)
-                    </button>
-                    <button id="btn-mode-exam" onclick="switchMode('exam')" class="comic-btn px-3 py-1.5 bg-slate-200 text-slate-700 border-2 border-slate-900 rounded-xl text-xs font-black">
-                        ⏱️ Mode Simulasi Ujian
-                    </button>
-                </div>
+        <!-- Category & Stats Ribbon -->
+        <div class="bg-white/90 border-3 border-slate-900 rounded-2xl p-2.5 sm:p-3 comic-card mb-3 flex items-center justify-between gap-2 flex-none">
+            <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+                <span id="cat-badge-1" onclick="filterCategory(1)" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-black border-2 border-slate-900 bg-slate-100 text-slate-700 hover:bg-teal-100 transition-all whitespace-nowrap">
+                    1. Perbandingan (1-10)
+                </span>
+                <span id="cat-badge-2" onclick="filterCategory(2)" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-black border-2 border-slate-900 bg-slate-100 text-slate-700 hover:bg-teal-100 transition-all whitespace-nowrap">
+                    2. Mengurutkan (11-20)
+                </span>
+                <span id="cat-badge-3" onclick="filterCategory(3)" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-black border-2 border-slate-900 bg-slate-100 text-slate-700 hover:bg-teal-100 transition-all whitespace-nowrap">
+                    3. Operasi Dasar (21-30)
+                </span>
+                <span id="cat-badge-4" onclick="filterCategory(4)" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-black border-2 border-slate-900 bg-slate-100 text-slate-700 hover:bg-teal-100 transition-all whitespace-nowrap">
+                    4. Operasi Campuran (31-40)
+                </span>
             </div>
 
-            <!-- Stats Bar -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-                <div class="bg-teal-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
-                    <span class="text-2xl">⭐</span>
-                    <div>
-                        <div class="text-[10px] font-black uppercase text-teal-800">Total Skor</div>
-                        <div class="text-lg font-black text-slate-900"><span id="score-display">0</span> / 1000</div>
-                    </div>
-                </div>
-                <div class="bg-indigo-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
-                    <span class="text-2xl">🎯</span>
-                    <div>
-                        <div class="text-[10px] font-black uppercase text-indigo-800">Akurasi</div>
-                        <div class="text-lg font-black text-slate-900"><span id="accuracy-display">0</span>%</div>
-                    </div>
-                </div>
-                <div class="bg-emerald-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
-                    <span class="text-2xl">✅</span>
-                    <div>
-                        <div class="text-[10px] font-black uppercase text-emerald-800">Jawaban Benar</div>
-                        <div class="text-lg font-black text-slate-900"><span id="correct-count">0</span> Soal</div>
-                    </div>
-                </div>
-                <div class="bg-rose-50 border-2 border-slate-900 p-3 rounded-2xl flex items-center gap-3">
-                    <span class="text-2xl">❌</span>
-                    <div>
-                        <div class="text-[10px] font-black uppercase text-rose-800">Jawaban Salah</div>
-                        <div class="text-lg font-black text-slate-900"><span id="wrong-count">0</span> Soal</div>
-                    </div>
+            <!-- Compact Score Box -->
+            <div class="hidden sm:flex items-center gap-3 border-l-2 border-slate-300 pl-3 flex-none">
+                <div class="text-right">
+                    <div class="text-[9px] font-black uppercase text-slate-500">Skor Terkumpul</div>
+                    <div class="text-xs font-black text-teal-700"><span id="score-display">0</span> / 1000</div>
                 </div>
             </div>
-        </section>
-
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-wrap gap-2">
-            <button onclick="filterCategory('all')" id="cat-tab-all" class="comic-btn px-4 py-2 bg-teal-500 text-white border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
-                📌 Semua Soal (1-40)
-            </button>
-            <button onclick="filterCategory(1)" id="cat-tab-1" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
-                ⚖️ 1. Perbandingan (1-10)
-            </button>
-            <button onclick="filterCategory(2)" id="cat-tab-2" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
-                📊 2. Mengurutkan (11-20)
-            </button>
-            <button onclick="filterCategory(3)" id="cat-tab-3" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
-                🧮 3. Operasi Dasar (21-30)
-            </button>
-            <button onclick="filterCategory(4)" id="cat-tab-4" class="comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black">
-                🧠 4. Operasi Campuran (31-40)
-            </button>
         </div>
 
-        <section id="questions-list" class="space-y-6">
-            <!-- Questions rendered by JavaScript -->
+        <!-- Active Single Question Card (Scrollable inside card if content is long) -->
+        <section id="question-card-container" class="flex-1 bg-white border-4 border-slate-900 rounded-3xl p-4 sm:p-6 comic-card flex flex-col justify-between overflow-y-auto scrollable-card relative">
+            <!-- Question content will be injected here by JS -->
         </section>
 
-        <div id="exam-submit-bar" class="hidden sticky bottom-4 z-40 bg-white/95 backdrop-blur-md border-4 border-slate-900 p-4 rounded-3xl comic-card flex justify-between items-center flex-wrap gap-3">
-            <div>
-                <h4 class="font-black text-slate-900 text-sm">Sudah selesai menjawab seluruh soal?</h4>
-                <p class="text-xs text-slate-600 font-semibold">Tekan tombol di samping untuk menghitung nilai dan melihat pembahasan lengkap.</p>
-            </div>
-            <button onclick="submitExam()" class="comic-btn px-6 py-3 bg-emerald-400 hover:bg-emerald-300 text-slate-900 border-2 border-slate-900 rounded-2xl font-black text-sm flex items-center gap-2">
-                <i class="fa-solid fa-paper-plane"></i> Selesaikan Ujian & Lihat Hasil
+        <!-- Fixed Navigation Bar -->
+        <footer class="mt-3 bg-white/95 border-3 border-slate-900 rounded-2xl p-2.5 sm:p-3 comic-card flex items-center justify-between gap-2 flex-none">
+            <button id="btn-prev" onclick="prevQuestion()" class="comic-btn px-3 sm:px-5 py-2 bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 rounded-xl font-black text-xs sm:text-sm text-slate-800 flex items-center gap-1.5 disabled:opacity-40">
+                <i class="fa-solid fa-arrow-left"></i> <span class="hidden sm:inline">Sebelumnya</span>
             </button>
-        </div>
+
+            <!-- Quick Number Tracker Dropdown / Indicator -->
+            <div class="flex items-center gap-1.5 font-black text-xs sm:text-sm text-slate-800">
+                <span>Soal</span>
+                <select id="select-question-jump" onchange="jumpToSelected(this.value)" class="bg-teal-100 border-2 border-slate-900 rounded-lg px-2 py-1 font-black text-slate-900 focus:outline-none cursor-pointer">
+                    <!-- JS Options 1-40 -->
+                </select>
+                <span class="text-slate-500">/ 40</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="btn-next" onclick="nextQuestion()" class="comic-btn px-3 sm:px-5 py-2 bg-teal-400 hover:bg-teal-300 border-2 border-slate-900 rounded-xl font-black text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
+                    <span class="hidden sm:inline">Selanjutnya</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button id="btn-finish" onclick="submitExam()" class="comic-btn px-4 py-2 bg-emerald-400 hover:bg-emerald-300 border-2 border-slate-900 rounded-xl font-black text-xs sm:text-sm text-slate-900 hidden flex items-center gap-1">
+                    <i class="fa-solid fa-trophy"></i> Selesai
+                </button>
+            </div>
+        </footer>
 
     </main>
 
     <!-- Map Drawer Modal -->
     <div id="map-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-2xl w-full p-6 comic-card space-y-5 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center border-b-2 border-slate-200 pb-3">
-                <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+        <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-xl w-full p-5 comic-card space-y-4 max-h-[85vh] flex flex-col">
+            <div class="flex justify-between items-center border-b-2 border-slate-200 pb-2">
+                <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-table-cells text-teal-600"></i> Peta Navigasi 40 Soal
                 </h3>
                 <button onclick="toggleMapDrawer()" class="w-8 h-8 bg-slate-100 border-2 border-slate-900 rounded-xl flex items-center justify-center font-black hover:bg-rose-200">
@@ -328,20 +311,20 @@
             </div>
 
             <!-- Legend -->
-            <div class="flex flex-wrap gap-3 text-xs font-bold text-slate-700 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200">
-                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-white inline-block"></span> Belum Dijawab</span>
-                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-emerald-400 inline-block"></span> Benar</span>
-                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-rose-400 inline-block"></span> Salah</span>
-                <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-md border border-slate-900 bg-amber-300 inline-block"></span> Terjawab (Exam)</span>
+            <div class="flex flex-wrap gap-2 text-[11px] font-bold text-slate-700 bg-slate-50 p-2.5 rounded-2xl border-2 border-slate-200">
+                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded border border-slate-900 bg-white inline-block"></span> Belum</span>
+                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded border border-slate-900 bg-emerald-400 inline-block"></span> Benar</span>
+                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded border border-slate-900 bg-rose-400 inline-block"></span> Salah</span>
             </div>
 
             <!-- Grid Buttons -->
-            <div id="map-grid-container" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto p-1">
+            <div id="map-grid-container" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto p-1 max-h-[50vh]">
                 <!-- JS Inject 1-40 Buttons -->
             </div>
 
-            <div class="pt-2 text-right">
-                <button onclick="toggleMapDrawer()" class="comic-btn px-4 py-2 bg-slate-800 text-white border-2 border-slate-900 rounded-xl font-black text-xs">
+            <div class="pt-1 text-right flex justify-between items-center">
+                <span class="text-xs font-bold text-slate-500">Klik angka untuk berpindah soal</span>
+                <button onclick="toggleMapDrawer()" class="comic-btn px-4 py-1.5 bg-slate-800 text-white border-2 border-slate-900 rounded-xl font-black text-xs">
                     Tutup Peta
                 </button>
             </div>
@@ -350,12 +333,12 @@
 
     <!-- Result Modal -->
     <div id="result-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-lg w-full p-6 comic-card space-y-6 text-center max-h-[90vh] overflow-y-auto">
+        <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-lg w-full p-6 comic-card space-y-5 text-center max-h-[90vh] overflow-y-auto">
             <div class="text-5xl bounce-gentle" id="result-emoji">🏆</div>
             <div>
                 <span id="result-grade-badge" class="px-3 py-1 bg-amber-300 border-2 border-slate-900 rounded-xl text-xs font-black uppercase text-slate-900">MASTER BILANGAN RASIONAL</span>
                 <h3 class="text-2xl font-black text-slate-900 mt-2">Hasil Akhir Kuis</h3>
-                <p class="text-xs text-slate-600 font-semibold" id="result-subtitle">Selamat! Kamu telah menyelesaikan seluruh soal.</p>
+                <p class="text-xs text-slate-600 font-semibold" id="result-subtitle">Selamat! Kamu telah menyelesaikan kuis ini.</p>
             </div>
 
             <div class="bg-slate-50 border-3 border-slate-900 p-4 rounded-2xl space-y-3">
@@ -381,17 +364,19 @@
             </div>
 
             <div class="flex gap-2 justify-center pt-2">
-                <button onclick="restartQuiz()" class="comic-btn px-5 py-2.5 bg-teal-400 hover:bg-teal-300 border-2 border-slate-900 rounded-2xl font-black text-xs sm:text-sm text-slate-900 flex-1">
-                    🔄 Ulangi Kuis
+                <button onclick="confirmReset()" class="comic-btn px-5 py-2.5 bg-teal-400 hover:bg-teal-300 border-2 border-slate-900 rounded-2xl font-black text-xs sm:text-sm text-slate-900 flex-1">
+                    🔄 Ulangi Dari Awal
                 </button>
                 <button onclick="closeResultModal()" class="comic-btn px-5 py-2.5 bg-amber-400 hover:bg-amber-300 border-2 border-slate-900 rounded-2xl font-black text-xs sm:text-sm text-slate-900 flex-1">
-                    📖 Review Pembahasan
+                    📖 Kembali ke Pembahasan
                 </button>
             </div>
         </div>
     </div>
 
     <script>
+        const STORAGE_KEY = 'quiz_bilangan_rasional_v2';
+
         const quizData = [
             // ==========================================
             // KATEGORI 1: MEMBANDINGKAN BILANGAN RASIONAL (Soal 1-10)
@@ -770,233 +755,267 @@
             }
         ];
 
-        let currentMode = 'practice'; // 'practice' or 'exam'
-        let currentCategoryFilter = 'all';
+        let currentIdx = 0; // 0 to 39
         let userAnswers = new Array(40).fill(null);
         let answeredStatus = new Array(40).fill(false);
-        let timerInterval = null;
         let secondsElapsed = 0;
+        let timerInterval = null;
 
-        // Initialize quiz
-        function initApp() {
-            renderQuestions();
-            updateStats();
-            renderMapGrid();
-        }
-
-        // Mode Switcher
-        function switchMode(mode) {
-            SoundFX.playClick();
-            currentMode = mode;
-
-            const btnPractice = document.getElementById('btn-mode-practice');
-            const btnExam = document.getElementById('btn-mode-exam');
-            const modeBadge = document.getElementById('mode-badge');
-            const submitBar = document.getElementById('exam-submit-bar');
-            const timerDisplay = document.getElementById('timer-display');
-
-            if (mode === 'practice') {
-                btnPractice.className = "comic-btn px-3 py-1.5 bg-amber-400 text-slate-900 border-2 border-slate-900 rounded-xl text-xs font-black";
-                btnExam.className = "comic-btn px-3 py-1.5 bg-slate-200 text-slate-700 border-2 border-slate-900 rounded-xl text-xs font-black";
-                modeBadge.innerHTML = `<i class="fa-solid fa-gamepad text-amber-600"></i> Mode Latihan`;
-                submitBar.classList.add('hidden');
-                timerDisplay.classList.add('hidden');
-                stopTimer();
-            } else {
-                btnExam.className = "comic-btn px-3 py-1.5 bg-amber-400 text-slate-900 border-2 border-slate-900 rounded-xl text-xs font-black";
-                btnPractice.className = "comic-btn px-3 py-1.5 bg-slate-200 text-slate-700 border-2 border-slate-900 rounded-xl text-xs font-black";
-                modeBadge.innerHTML = `<i class="fa-solid fa-stopwatch text-rose-500"></i> Mode Ujian`;
-                submitBar.classList.remove('hidden');
-                timerDisplay.classList.remove('hidden');
-                startTimer();
-            }
-
-            renderQuestions();
-        }
-
-        // Category Filter
-        function filterCategory(cat) {
-            SoundFX.playClick();
-            currentCategoryFilter = cat;
-
-            for (let i = 1; i <= 4; i++) {
-                const btn = document.getElementById(`cat-tab-${i}`);
-                if (cat === i) {
-                    btn.className = "comic-btn px-4 py-2 bg-teal-500 text-white border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
-                } else {
-                    btn.className = "comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
+        // Load progress from LocalStorage on load
+        function loadSavedState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.userAnswers && parsed.userAnswers.length === 40) {
+                        userAnswers = parsed.userAnswers;
+                        answeredStatus = parsed.answeredStatus || new Array(40).fill(false);
+                        currentIdx = parsed.currentIdx || 0;
+                        secondsElapsed = parsed.secondsElapsed || 0;
+                    }
                 }
+            } catch (e) {
+                console.error("Gagal memuat simpanan kuis:", e);
             }
-            const allBtn = document.getElementById('cat-tab-all');
-            if (cat === 'all') {
-                allBtn.className = "comic-btn px-4 py-2 bg-teal-500 text-white border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
-            } else {
-                allBtn.className = "comic-btn px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black";
-            }
-
-            renderQuestions();
         }
 
-        function renderQuestions() {
-            const container = document.getElementById('questions-list');
+        // Save progress to LocalStorage
+        function saveProgress() {
+            try {
+                const dataToSave = {
+                    userAnswers,
+                    answeredStatus,
+                    currentIdx,
+                    secondsElapsed
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+                
+                // Flash save indicator
+                const ind = document.getElementById('save-indicator');
+                if (ind) {
+                    ind.classList.remove('hidden');
+                    setTimeout(() => {
+                        // Keep visible
+                    }, 1000);
+                }
+            } catch (e) {
+                console.error("Gagal menyimpan kuis:", e);
+            }
+        }
+
+        // Confirm and Reset Quiz
+        function confirmReset() {
+            if (confirm("Apakah kamu yakin ingin mengulang seluruh kuis dari awal? Progres saat ini akan dihapus.")) {
+                localStorage.removeItem(STORAGE_KEY);
+                userAnswers = new Array(40).fill(null);
+                answeredStatus = new Array(40).fill(false);
+                currentIdx = 0;
+                secondsElapsed = 0;
+                document.getElementById('result-modal').classList.add('hidden');
+                updateAppUI();
+                SoundFX.playClick();
+            }
+        }
+
+        function renderActiveQuestion() {
+            const container = document.getElementById('question-card-container');
             if (!container) return;
-            container.innerHTML = '';
 
-            const filteredData = quizData.filter(q => currentCategoryFilter === 'all' || q.cat === currentCategoryFilter);
+            const q = quizData[currentIdx];
+            const isAns = answeredStatus[currentIdx];
+            const selectedOpt = userAnswers[currentIdx];
 
-            filteredData.forEach(q => {
-                const idx = q.id - 1; // 0-indexed
-                const card = document.createElement('div');
-                card.id = `question-card-${q.id}`;
-                card.className = "bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 comic-card space-y-4";
-
-                const isAnswered = answeredStatus[idx];
-                const selectedOpt = userAnswers[idx];
-
-                // FIX: Passing index (optIdx) to selectAnswer instead of string HTML literals to avoid attribute syntax errors!
-                let optionsHTML = q.opts.map((opt, optIdx) => {
-                    let btnClass = "comic-btn py-3 px-4 bg-slate-50 hover:bg-teal-50 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-800 text-left flex items-center justify-between";
-                    
-                    if (isAnswered) {
-                        if (currentMode === 'practice') {
-                            if (opt === q.correct) {
-                                btnClass = "py-3 px-4 bg-emerald-400 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-900 flex items-center justify-between";
-                            } else if (opt === selectedOpt) {
-                                btnClass = "py-3 px-4 bg-rose-400 text-white border-2 border-slate-900 rounded-2xl font-black text-sm flex items-center justify-between";
-                            } else {
-                                btnClass = "py-3 px-4 bg-slate-100 border-2 border-slate-300 rounded-2xl font-bold text-sm text-slate-400 opacity-50 flex items-center justify-between";
-                            }
-                        } else {
-                            // Exam mode selection visual
-                            if (opt === selectedOpt) {
-                                btnClass = "py-3 px-4 bg-amber-300 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-900 flex items-center justify-between";
-                            } else {
-                                btnClass = "py-3 px-4 bg-slate-50 border-2 border-slate-300 rounded-2xl font-medium text-sm text-slate-600 flex items-center justify-between";
-                            }
-                        }
-                    }
-
-                    return `
-                        <button onclick="selectAnswer(${q.id}, ${optIdx})" ${isAnswered && currentMode === 'practice' ? 'disabled' : ''} class="${btnClass}">
-                            <span>${opt}</span>
-                            ${isAnswered && currentMode === 'practice' && opt === q.correct ? '<i class="fa-solid fa-circle-check text-slate-900"></i>' : ''}
-                            ${isAnswered && currentMode === 'practice' && opt === selectedOpt && opt !== q.correct ? '<i class="fa-solid fa-circle-xmark text-white"></i>' : ''}
-                        </button>
-                    `;
-                }).join('');
-
-                let statusBadgeHTML = `<span class="text-xs font-black text-slate-400">Belum dijawab</span>`;
-                if (isAnswered) {
-                    if (currentMode === 'practice') {
-                        if (selectedOpt === q.correct) {
-                            statusBadgeHTML = `<span class="text-xs font-black text-emerald-600 bg-emerald-100 px-2.5 py-1 rounded-lg border border-slate-900">✅ Benar (+25)</span>`;
-                        } else {
-                            statusBadgeHTML = `<span class="text-xs font-black text-rose-600 bg-rose-100 px-2.5 py-1 rounded-lg border border-slate-900">❌ Salah</span>`;
-                        }
+            // Render option buttons
+            let optionsHTML = q.opts.map((opt, optIdx) => {
+                let btnClass = "comic-btn py-3 px-4 bg-slate-50 hover:bg-teal-50 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-800 text-left flex items-center justify-between";
+                
+                if (isAns) {
+                    if (opt === q.correct) {
+                        btnClass = "py-3 px-4 bg-emerald-400 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-900 flex items-center justify-between shadow-md";
+                    } else if (opt === selectedOpt) {
+                        btnClass = "py-3 px-4 bg-rose-400 text-white border-2 border-slate-900 rounded-2xl font-black text-sm flex items-center justify-between shadow-md";
                     } else {
-                        statusBadgeHTML = `<span class="text-xs font-black text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg border border-slate-900">✏️ Terjawab</span>`;
+                        btnClass = "py-3 px-4 bg-slate-100 border-2 border-slate-300 rounded-2xl font-bold text-sm text-slate-400 opacity-50 flex items-center justify-between";
                     }
                 }
 
-                card.innerHTML = `
+                return `
+                    <button onclick="handleOptionSelect(${optIdx})" ${isAns ? 'disabled' : ''} class="${btnClass}">
+                        <span>${opt}</span>
+                        ${isAns && opt === q.correct ? '<i class="fa-solid fa-circle-check text-slate-900 text-base"></i>' : ''}
+                        ${isAns && opt === selectedOpt && opt !== q.correct ? '<i class="fa-solid fa-circle-xmark text-white text-base"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            // Status Badge
+            let statusBadgeHTML = `<span class="text-xs font-black text-slate-400 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-300">Belum Dijawab</span>`;
+            if (isAns) {
+                if (selectedOpt === q.correct) {
+                    statusBadgeHTML = `<span class="text-xs font-black text-emerald-900 bg-emerald-300 px-3 py-1 rounded-xl border-2 border-slate-900 shadow-sm animate-bounce">✅ Benar! (+25 Point)</span>`;
+                } else {
+                    statusBadgeHTML = `<span class="text-xs font-black text-rose-900 bg-rose-300 px-3 py-1 rounded-xl border-2 border-slate-900 shadow-sm">❌ Jawaban Salah</span>`;
+                }
+            }
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <!-- Top Info Header -->
                     <div class="flex items-center justify-between flex-wrap gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="px-3 py-1 bg-teal-200 border-2 border-slate-900 rounded-xl text-xs font-black text-teal-900">
-                                Soal #${q.id}
+                            <span class="px-3 py-1 bg-teal-300 border-2 border-slate-900 rounded-xl text-xs sm:text-sm font-black text-slate-900">
+                                Soal No. ${q.id}
                             </span>
-                            <span class="text-xs font-bold text-slate-500 uppercase">${q.catName}</span>
+                            <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-xl">${q.catName}</span>
                         </div>
-                        <div id="status-badge-${q.id}">${statusBadgeHTML}</div>
+                        <div>${statusBadgeHTML}</div>
                     </div>
 
-                    <div class="bg-slate-50 border-2 border-slate-900 p-4 rounded-2xl text-slate-900 text-sm sm:text-base font-bold leading-relaxed">
+                    <!-- Question Box -->
+                    <div class="bg-slate-50 border-3 border-slate-900 p-4 sm:p-5 rounded-2xl text-slate-900 text-base sm:text-lg font-bold leading-relaxed">
                         ${q.q}
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <!-- Options Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                         ${optionsHTML}
                     </div>
 
-                    <!-- Explanation Box for Practice Mode -->
-                    <div id="explain-${q.id}" class="${isAnswered && currentMode === 'practice' ? '' : 'hidden'} bg-teal-50 border-2 border-slate-900 p-4 rounded-2xl text-xs sm:text-sm font-semibold text-slate-800 space-y-1">
-                        <div class="text-teal-900 font-black flex items-center gap-1.5">
-                            <i class="fa-solid fa-lightbulb text-amber-500"></i> Pembahasan Lengkap:
+                    <!-- Instant Explanation Box -->
+                    <div id="explanation-box" class="${isAns ? '' : 'hidden'} bg-teal-50 border-3 border-slate-900 p-4 rounded-2xl text-xs sm:text-sm font-semibold text-slate-800 space-y-1.5 transition-all">
+                        <div class="text-teal-900 font-black flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-lightbulb text-amber-500 text-base"></i> Pembahasan Lengkap:
                         </div>
-                        <div>${q.exp}</div>
+                        <div class="leading-relaxed">${q.exp}</div>
                     </div>
-                `;
-
-                container.appendChild(card);
-            });
+                </div>
+            `;
         }
 
-        // Answer Selection Handler using Option Index
-        function selectAnswer(qId, optIdx) {
-            const idx = qId - 1;
-            const q = quizData[idx];
-            const selectedOpt = q.opts[optIdx];
+        // Option Selection Event
+        function handleOptionSelect(optIdx) {
+            if (answeredStatus[currentIdx]) return;
 
-            if (currentMode === 'practice' && answeredStatus[idx]) return;
+            const q = quizData[currentIdx];
+            const chosen = q.opts[optIdx];
 
-            userAnswers[idx] = selectedOpt;
-            answeredStatus[idx] = true;
+            userAnswers[currentIdx] = chosen;
+            answeredStatus[currentIdx] = true;
 
-            if (currentMode === 'practice') {
-                if (selectedOpt === q.correct) {
-                    SoundFX.playSuccess();
-                } else {
-                    SoundFX.playWrong();
-                }
+            if (chosen === q.correct) {
+                SoundFX.playSuccess();
             } else {
-                SoundFX.playClick();
+                SoundFX.playWrong();
             }
 
-            updateStats();
-            renderQuestions();
-            renderMapGrid();
+            saveProgress();
+            updateAppUI();
         }
 
-        function updateStats() {
+        // Navigation Functions
+        function nextQuestion() {
+            if (currentIdx < 39) {
+                currentIdx++;
+                SoundFX.playClick();
+                saveProgress();
+                updateAppUI();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                SoundFX.playClick();
+                saveProgress();
+                updateAppUI();
+            }
+        }
+
+        function jumpToSelected(val) {
+            currentIdx = parseInt(val) - 1;
+            SoundFX.playClick();
+            saveProgress();
+            updateAppUI();
+        }
+
+        function filterCategory(catNum) {
+            // Find first question of this category
+            const target = quizData.find(q => q.cat === catNum);
+            if (target) {
+                currentIdx = target.id - 1;
+                SoundFX.playClick();
+                saveProgress();
+                updateAppUI();
+            }
+        }
+
+        function updateAppUI() {
+            renderActiveQuestion();
+            updateStatsBar();
+            updateNavigationButtons();
+            updateCategoryBadges();
+            renderMapGrid();
+            populateSelectDropdown();
+        }
+
+        function updateStatsBar() {
             let correctCount = 0;
-            let wrongCount = 0;
             let answeredTotal = 0;
 
             userAnswers.forEach((ans, i) => {
                 if (ans !== null) {
                     answeredTotal++;
-                    if (ans === quizData[i].correct) {
-                        correctCount++;
-                    } else {
-                        wrongCount++;
-                    }
+                    if (ans === quizData[i].correct) correctCount++;
                 }
             });
 
-            const score = correctCount * 25; // 40 * 25 = 1000 total score
-            const accuracy = answeredTotal > 0 ? Math.round((correctCount / answeredTotal) * 100) : 0;
-
+            const score = correctCount * 25; // 40 * 25 = 1000
             document.getElementById('score-display').textContent = score;
-            document.getElementById('accuracy-display').textContent = accuracy;
-            document.getElementById('correct-count').textContent = correctCount;
-            document.getElementById('wrong-count').textContent = wrongCount;
             document.getElementById('answered-count-badge').textContent = answeredTotal;
         }
 
-        // Timer Functions
-        function startTimer() {
-            secondsElapsed = 0;
-            clearInterval(timerInterval);
-            timerInterval = setInterval(() => {
-                secondsElapsed++;
-                const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
-                const secs = (secondsElapsed % 60).toString().padStart(2, '0');
-                const timerClock = document.getElementById('timer-clock');
-                if (timerClock) timerClock.textContent = `${mins}:${secs}`;
-            }, 1000);
+        function updateNavigationButtons() {
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnFinish = document.getElementById('btn-finish');
+
+            if (btnPrev) btnPrev.disabled = (currentIdx === 0);
+
+            if (currentIdx === 39) {
+                btnNext.classList.add('hidden');
+                btnFinish.classList.remove('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnFinish.classList.add('hidden');
+            }
         }
 
-        function stopTimer() {
-            clearInterval(timerInterval);
+        function updateCategoryBadges() {
+            const currentCat = quizData[currentIdx].cat;
+            for (let i = 1; i <= 4; i++) {
+                const badge = document.getElementById(`cat-badge-${i}`);
+                if (badge) {
+                    if (i === currentCat) {
+                        badge.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-black border-2 border-slate-900 bg-teal-400 text-slate-900 shadow-sm whitespace-nowrap";
+                    } else {
+                        badge.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-black border-2 border-slate-900 bg-slate-100 text-slate-700 hover:bg-teal-100 transition-all whitespace-nowrap";
+                    }
+                }
+            }
+        }
+
+        function populateSelectDropdown() {
+            const select = document.getElementById('select-question-jump');
+            if (!select) return;
+
+            select.innerHTML = '';
+            for (let i = 1; i <= 40; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i;
+                if (i - 1 === currentIdx) opt.selected = true;
+                select.appendChild(opt);
+            }
         }
 
         function toggleMapDrawer() {
@@ -1014,34 +1033,45 @@
                 const qNum = i + 1;
                 const isAns = answeredStatus[i];
                 const isCorrect = userAnswers[i] === quizData[i].correct;
+                const isCurrent = (i === currentIdx);
 
                 let btnBg = "bg-white text-slate-800 hover:bg-slate-100";
                 if (isAns) {
-                    if (currentMode === 'practice') {
-                        btnBg = isCorrect ? "bg-emerald-400 text-slate-900 font-black" : "bg-rose-400 text-white font-black";
-                    } else {
-                        btnBg = "bg-amber-300 text-slate-900 font-black";
-                    }
+                    btnBg = isCorrect ? "bg-emerald-400 text-slate-900 font-black" : "bg-rose-400 text-white font-black";
                 }
 
+                let ringClass = isCurrent ? "ring-4 ring-amber-400 scale-105" : "";
+
                 const btn = document.createElement('button');
-                btn.className = `p-2.5 rounded-xl border-2 border-slate-900 text-xs font-bold transition-all ${btnBg}`;
+                btn.className = `p-2.5 rounded-xl border-2 border-slate-900 text-xs font-bold transition-all ${btnBg} ${ringClass}`;
                 btn.innerHTML = `${qNum}`;
                 btn.onclick = () => {
+                    currentIdx = i;
                     toggleMapDrawer();
-                    filterCategory(quizData[i].cat);
-                    setTimeout(() => {
-                        const el = document.getElementById(`question-card-${qNum}`);
-                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }, 100);
+                    SoundFX.playClick();
+                    saveProgress();
+                    updateAppUI();
                 };
                 container.appendChild(btn);
             }
         }
 
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+                const secs = (secondsElapsed % 60).toString().padStart(2, '0');
+                const timerClock = document.getElementById('timer-clock');
+                if (timerClock) timerClock.textContent = `${mins}:${secs}`;
+
+                // Auto save timer every 10 seconds
+                if (secondsElapsed % 10 === 0) saveProgress();
+            }, 1000);
+        }
+
         function submitExam() {
             SoundFX.playFanfare();
-            stopTimer();
 
             let correctCount = 0;
             let wrongCount = 0;
@@ -1099,7 +1129,7 @@
                 const catName = catQuestions[0].catName;
 
                 const row = document.createElement('div');
-                row.className = "flex justify-between items-center bg-white border border-slate-300 p-2 rounded-xl";
+                row.className = "flex justify-between items-center bg-white border border-slate-300 p-2 rounded-xl text-xs font-bold";
                 row.innerHTML = `
                     <span>${catName}</span>
                     <span class="font-black text-slate-900">${catCorrect}/10 (${catPercent}%)</span>
@@ -1113,25 +1143,13 @@
         function closeResultModal() {
             SoundFX.playClick();
             document.getElementById('result-modal').classList.add('hidden');
-            // Switch to practice mode automatically so user can review explanations
-            switchMode('practice');
         }
 
-        function restartQuiz() {
-            SoundFX.playClick();
-            userAnswers = new Array(40).fill(null);
-            answeredStatus = new Array(40).fill(false);
-            document.getElementById('result-modal').classList.add('hidden');
-            switchMode('practice');
-            filterCategory('all');
-            updateStats();
-            renderMapGrid();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // On Page Load
+        // On Page Load Initialization
         window.onload = function() {
-            initApp();
+            loadSavedState();
+            startTimer();
+            updateAppUI();
         };
     </script>
 </body>
